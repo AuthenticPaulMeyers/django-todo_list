@@ -1,0 +1,16 @@
+{% extends 'files/base.html' %}
+
+{% block content %}
+    <h2>Tasks</h2>
+    <ol>
+        {% if tasks %}
+            {% for task in tasks %}
+                <li>{{ task }} <a href="{% url 'tasks:remove_task' task %}">Remove</a></li>
+            {% endfor %}
+        {% else %}
+            <p>No tasks</p>
+        {% endif %}
+    </ol>
+    <br>
+    <button><a href="{% url 'tasks:create_task' %}">Create task</a></button>
+{% endblock %}
